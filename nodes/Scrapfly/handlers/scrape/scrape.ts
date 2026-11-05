@@ -9,6 +9,7 @@ async function handleLargeObject(
 	result: any,
 	format: 'clob' | 'blob',
 ): Promise<any> {
+	// The large object is the scraped page itself: read as bytes, never parsed as JSON.
 	const options: IHttpRequestOptions = {
 		headers: {
 			'accept-encoding': 'gzip, deflate, br',
@@ -16,19 +17,17 @@ async function handleLargeObject(
 		},
 		method: 'GET',
 		url: result.content,
-		json: true,
-		returnFullResponse: true,
 		encoding: 'arraybuffer',
 	};
 
-	const content = await this.helpers.httpRequestWithAuthentication.call(this, 'ScrapflyApi', options);
+	const content = Buffer.from(await this.helpers.httpRequestWithAuthentication.call(this, 'ScrapflyApi', options));
 
 	if (format === 'clob') {
 		result.format = 'text';
-		result.content = content;
+		result.content = content.toString('utf-8');
 	} else if (format === 'blob') {
 		result.format = 'binary';
-		result.content = content.toString('base64'); // buffer to base64
+		result.content = content.toString('base64');
 	}
 
 	return result;
