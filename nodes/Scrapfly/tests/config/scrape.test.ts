@@ -319,6 +319,26 @@ describe('scrape params', () => {
         expect(params.get('format')).toBe('markdown:no_links,no_images,only_content');
     });
 
+    test('define axtree format with format_options parameter', () => {
+        const additionalFields: IDataObject = {
+            format: 'axtree',
+            format_options: ['no_links', 'only_content'],
+        };
+
+        const params = mockScrapeParams(mockUrl, additionalFields);
+        expect(params.get('format')).toBe('axtree:no_links,only_content');
+    });
+
+    test('define text format with format_options parameter', () => {
+        const additionalFields: IDataObject = {
+            format: 'text',
+            format_options: ['no_links', 'no_images'],
+        };
+
+        const params = mockScrapeParams(mockUrl, additionalFields);
+        expect(params.get('format')).toBe('text:no_links,no_images');
+    });
+
     test('define extraction_template parameter', () => {
         const additionalFields: IDataObject = {
             extraction_template: JSON.stringify({

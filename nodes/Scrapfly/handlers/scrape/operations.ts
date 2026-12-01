@@ -349,10 +349,11 @@ export const Scrape: INodeProperties[] = [
 			{
 				displayName: 'Format',
 				description:
-					'By default, the format is the raw content of the scraped content, e.g: you scrape HTML/JSON, you will get the HTML/JSON content left untouched. The text and markdown formats are accessible by LLMs.',
+					'By default, the format is the raw content of the scraped content, e.g: you scrape HTML/JSON, you will get the HTML/JSON content left untouched. The text, markdown, and axtree formats are accessible by LLMs.',
 				name: 'format',
 				type: 'options',
 				options: [
+					{ name: 'AXTree', value: 'axtree' },
 					{ name: 'Clean HTML', value: 'clean_html' },
 					{ name: 'JSON', value: 'json' },
 					{ name: 'Markdown', value: 'markdown' },
@@ -364,7 +365,7 @@ export const Scrape: INodeProperties[] = [
 			{
 				displayName: 'Format Options',
 				description:
-					'Format options to customize the output. Only available for the markdown format.',
+					'Format options to customize the output. Available for markdown, axtree, and text formats.',
 				name: 'format_options',
 				type: 'multiOptions',
 				options: [

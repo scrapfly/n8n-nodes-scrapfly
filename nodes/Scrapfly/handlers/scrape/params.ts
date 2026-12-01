@@ -145,8 +145,8 @@ export function DefineScrapeParams(this: IExecuteFunctions, index: number) {
 	}
 
 	if (format) {
-		if (format === 'markdown' && format_options && format_options.length > 0) {
-			format = 'markdown:' + format_options.join(',');
+		if ((format === 'markdown' || format === 'axtree' || format === 'text') && format_options && format_options.length > 0) {
+			format = format + ':' + format_options.join(',');
 		}
 
 		params.append('format', format);
