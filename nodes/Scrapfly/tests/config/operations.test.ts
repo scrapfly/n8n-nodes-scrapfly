@@ -9,8 +9,6 @@ const POOLS = ['public_datacenter_pool', 'public_residential_pool'];
 const optionsOf = (collection: INodeProperties | undefined): INodeProperties[] =>
     (collection?.options ?? []) as INodeProperties[];
 
-// n8n drops a stored key the node does not declare when it loads a workflow, and the
-// params layer would absorb that silently, every other suite still green.
 describe('scrape operations', () => {
     const additionalFieldCollections = (): INodeProperties[] =>
         Scrape.filter((property) => property.name === 'additionalFields');
@@ -26,8 +24,7 @@ describe('scrape operations', () => {
         expect(toggle?.displayOptions).toBeUndefined();
     });
 
-    // `asp`, the Unblocker's stored name before 0.1.10, stays declared for typeVersion 1
-    // nodes, whose saved value n8n would otherwise drop on load.
+    // `asp` is the Unblocker's name before 0.1.10.
     test.each([0, 1])('collection %i keeps the asp toggle for version 1 nodes only', (index) => {
         const toggle = optionsOf(additionalFieldCollections()[index]).find((option) => option.name === 'asp');
 

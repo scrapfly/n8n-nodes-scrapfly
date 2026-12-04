@@ -1,10 +1,6 @@
 import { INodeProperties } from 'n8n-workflow';
 
-// The Unblocker toggle under its name before 0.1.10, stored as `asp` by the workflows
-// saved then. n8n drops every collection key the node no longer declares when it loads
-// a workflow, and 0.1.10 left this one undeclared, so those workflows ran with the
-// bypass off. Declared for typeVersion 1 nodes only: nodes created from version 2 on
-// never stored it. A stored `asp` wins over `unblocker` (handlers/scrape/params.ts).
+// The Unblocker under its name before 0.1.10, `asp`, offered to version 1 nodes only.
 const legacyAsp: INodeProperties = {
 	displayName: 'Anti-Scraping Protection (Legacy)',
 	description:
@@ -190,7 +186,7 @@ export const Scrape: INodeProperties[] = [
 				default: 'us',
 			},
 			{
-				// Renamed from `asp`, which legacyAsp keeps for the workflows saved before.
+				// Named `asp` before 0.1.10 (legacyAsp).
 				displayName: 'Unblocker',
 				description: 'Whether to enable Unblocker to bypass anti-bot protection',
 				name: 'unblocker',
@@ -617,7 +613,7 @@ export const Scrape: INodeProperties[] = [
 				default: 'us',
 			},
 			{
-				// Renamed from `asp`, which legacyAsp keeps for the workflows saved before.
+				// Named `asp` before 0.1.10 (legacyAsp).
 				displayName: 'Unblocker',
 				description: 'Whether to enable Unblocker to bypass anti-bot protection',
 				name: 'unblocker',

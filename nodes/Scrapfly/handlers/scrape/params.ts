@@ -26,11 +26,7 @@ export function DefineScrapeParams(this: IExecuteFunctions, index: number) {
 	const timeout = additionalFields.timeout as string;
 	const proxy_pool = additionalFields.proxy_pool as string;
 	const country = additionalFields.country as string;
-	// Property renamed asp -> unblocker. Workflows saved before the rename keep `asp`,
-	// which only typeVersion 1 nodes declare (handlers/scrape/operations.ts, legacyAsp).
-	// Precedence is the one every Scrapfly surface uses: an explicitly supplied `asp`
-	// wins, `unblocker` answers only when `asp` is absent, and they are never OR-ed, so
-	// an explicit false on the winner turns the feature off.
+	// A stored `asp` wins over `unblocker`, false included.
 	const unblocker =
 		additionalFields.asp !== undefined
 			? additionalFields.asp === true
