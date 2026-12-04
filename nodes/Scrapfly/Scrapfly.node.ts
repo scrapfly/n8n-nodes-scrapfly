@@ -19,9 +19,9 @@ export class Scrapfly implements INodeType {
 		name: 'Scrapfly',
 		icon: 'file:scrapfly.svg',
 		group: ['transform'],
-		// Version 2 drops the deprecated Unblocker checkboxes: Proxy Pool decides the
-		// Unblocker. Workflows saved on version 1 keep them (handlers/scrape/operations.ts,
-		// legacyUnblocker and legacyAsp).
+		// Version 2 drops the Anti-Scraping Protection (Legacy) checkbox, the Unblocker's
+		// name before 0.1.10. Workflows saved on version 1 keep it
+		// (handlers/scrape/operations.ts, legacyAsp).
 		version: [1, 2],
 		defaultVersion: 2,
 		subtitle: '={{ $parameter["operation"] + ": " + $parameter["resource"] }}',

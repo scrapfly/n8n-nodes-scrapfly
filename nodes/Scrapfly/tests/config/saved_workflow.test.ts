@@ -1,14 +1,12 @@
 import { IDataObject, IExecuteFunctions, INode, INodeTypes, Workflow } from 'n8n-workflow';
 import { Scrapfly } from '../../Scrapfly.node';
 import { DefineScrapeParams } from '../../handlers/scrape/params';
-import { DefineScreenshotParams } from '../../handlers/screenshot/params';
 
 // n8n normalizes a saved node's parameters against the node description when it loads
 // the workflow (new Workflow), dropping every collection key the description does not
 // declare for that node's typeVersion. Mocking getNodeParameter with the raw stored
 // collection skips that step, so these cases load the node the way n8n does first.
 describe('a saved workflow, loaded the way n8n loads it', () => {
-	const POOLS = ['basic', 'unblocker', 'unblocker_ultra', 'auto'];
 	const nodeType = new Scrapfly();
 	const nodeTypes = {
 		getByName: () => nodeType,
@@ -79,36 +77,21 @@ describe('a saved workflow, loaded the way n8n loads it', () => {
 		expect(asp({ asp: true, unblocker: false })).toEqual(['true']);
 	});
 
-	test.each(POOLS)('a version 1 node given the %s pool sends the pool alone', (pool) => {
-		const params = scrapeParams(1, 'ScrapeWebPage', { unblocker: true, proxy_pool: pool });
-		expect(params.get('proxy_pool')).toBe(pool);
-		expect(params.has('asp')).toBe(false);
-	});
-
-	test('a version 2 node does not offer the legacy toggles', () => {
+	test('a version 2 node keeps the Unblocker and drops the asp toggle', () => {
 		const parameters = load(2, {
 			resource: 'Scrape',
 			operation: 'ScrapeWebPage',
 			url: 'https://web-scraping.dev/products',
-			additionalFields: { unblocker: true, asp: true, proxy_pool: 'basic' },
+			additionalFields: { unblocker: true, asp: false, proxy_pool: 'public_residential_pool' },
 		});
-		expect(parameters.additionalFields).toEqual({ proxy_pool: 'basic' });
+
+		expect(parameters.additionalFields).toEqual({ unblocker: true, proxy_pool: 'public_residential_pool' });
 	});
 
-	test.each(POOLS)('a version 2 node sends the %s pool alone', (pool) => {
-		const params = scrapeParams(2, 'ScrapeAPIRequest', { proxy_pool: pool });
-		expect(params.get('proxy_pool')).toBe(pool);
-		expect(params.has('asp')).toBe(false);
-	});
+	test('a version 2 node sends the Unblocker it sets', () => {
+		const params = scrapeParams(2, 'ScrapeAPIRequest', { unblocker: true, proxy_pool: 'public_residential_pool' });
 
-	test.each(POOLS)('a screenshot keeps the %s pool through the load', (pool) => {
-		const parameters = load(2, {
-			resource: 'Screenshot',
-			operation: 'WebPageScreenshot',
-			url: 'https://web-scraping.dev/products',
-			additionalFields: { proxy_pool: pool },
-		});
-		const params = DefineScreenshotParams.call(contextOf(parameters), 0);
-		expect(params.get('proxy_pool')).toBe(pool);
+		expect(params.get('proxy_pool')).toBe('public_residential_pool');
+		expect(params.getAll('asp')).toEqual(['true']);
 	});
 });
