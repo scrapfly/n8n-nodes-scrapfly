@@ -16,6 +16,8 @@ import { version } from '../../package.json';
 export class Scrapfly implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Scrapfly',
+		// The node type saved workflows name.
+		// eslint-disable-next-line n8n-nodes-base/node-class-description-name-miscased
 		name: 'Scrapfly',
 		icon: 'file:scrapfly.svg',
 		group: ['transform'],

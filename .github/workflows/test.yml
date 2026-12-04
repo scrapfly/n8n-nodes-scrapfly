@@ -1,0 +1,33 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # The oldest and the newest n8n-workflow, each with the oldest and with the newest release of every other dependency
+  # package.json allows: a lower bound the node no longer builds on fails in a lowest job, a new release it breaks on in
+  # a highest job.
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # The floor is the release package-lock.json builds with.
+        n8n-workflow: ['0.131.2', 'latest']
+        dependencies: ['lowest', 'highest']
+    steps:
+      - uses: actions/checkout@v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 24
+      - run: bash scripts/install-dependencies.sh ${{ matrix.dependencies }} ${{ matrix.n8n-workflow }}
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test

@@ -20,8 +20,8 @@ build:
 	npm run build
 
 test:
-	@# n8n community nodes have no unit test harness by default; lint is the gate.
 	npm run lint
+	npm test
 
 fmt:
 	npm run format

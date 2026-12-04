@@ -105,36 +105,12 @@ export const Extraction: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'URL',
-				description:
-					'This URL is used to transform any relative URLs in the document into absolute URLs automatically',
-				name: 'url',
-				type: 'string',
-				default: '',
-			},
-			{
 				displayName: 'Charset',
 				description:
 					'Charset of the document pass in the body. If you are not sure, you can use the `auto` value and we will try to detect it.',
 				name: 'charset',
 				type: 'string',
 				default: 'auto',
-			},
-			{
-				displayName: 'Extraction Template',
-				description:
-					'Saved-template slug (e.g. "product-card") OR inline JSON template. Saved templates let you manage versions in the Scrapfly dashboard and reference them by slug instead of pasting JSON on every call. See https://scrapfly.io/docs/extraction-api/getting-started#api_param_extraction_template.',
-				name: 'extraction_template',
-				type: 'string',
-				placeholder: 'product-card OR {"source":"html","selectors":[...]}',
-				default: '',
-			},
-			{
-				displayName: 'Extraction Prompt',
-				description: 'AI Extraction to auto parse the scraped document to get structured data',
-				name: 'extraction_prompt',
-				type: 'string',
-				default: '',
 			},
 			{
 				displayName: 'Extraction Model',
@@ -163,6 +139,30 @@ export const Extraction: INodeProperties[] = [
 					{ name: 'Vehicle Ad Listing', value: 'vehicle_ad_listing' },
 				],
 				default: 'product',
+			},
+			{
+				displayName: 'Extraction Prompt',
+				description: 'AI Extraction to auto parse the scraped document to get structured data',
+				name: 'extraction_prompt',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'Extraction Template',
+				description:
+					'Saved-template slug (e.g. "product-card") OR inline JSON template. Saved templates let you manage versions in the Scrapfly dashboard and reference them by slug instead of pasting JSON on every call. See https://scrapfly.io/docs/extraction-api/getting-started#api_param_extraction_template.',
+				name: 'extraction_template',
+				type: 'string',
+				placeholder: 'product-card OR {"source":"html","selectors":[...]}',
+				default: '',
+			},
+			{
+				displayName: 'URL',
+				description:
+					'This URL is used to transform any relative URLs in the document into absolute URLs automatically',
+				name: 'url',
+				type: 'string',
+				default: '',
 			},
 			{
 				displayName: 'Webhook Name',
