@@ -123,7 +123,7 @@ export const Extraction: INodeProperties[] = [
 			{
 				displayName: 'Extraction Template',
 				description:
-					'Saved-template slug (e.g. "product-card") OR inline JSON template. Saved templates let you manage versions in the Scrapfly dashboard and reference them by slug instead of pasting JSON on every call. See https://scrapfly.io/docs/extraction-api/templates.',
+					'Saved-template slug (e.g. "product-card") OR inline JSON template. Saved templates let you manage versions in the Scrapfly dashboard and reference them by slug instead of pasting JSON on every call. See https://scrapfly.io/docs/extraction-api/getting-started#api_param_extraction_template.',
 				name: 'extraction_template',
 				type: 'string',
 				placeholder: 'product-card OR {"source":"html","selectors":[...]}',
